@@ -4,7 +4,7 @@
 
 | Status | Python | Started | Last updated |
 |---|---|---|---|
-| 🟢 Working | 3.12 | 2026-11-25 | 2026-11-26 |
+| 🟢 Working | 3.12 | 2026-11-25 | 2026-11-28 |
 
 ---
 
@@ -108,7 +108,7 @@ Class average: 6.22
 ### Features
 
 - [ ] student selection screen (max 10 students)
-- [ ] help screen 
+- [X] help screen 
 - [ ] student creation
 - [ ] student deletion
 - [ ] student selection
@@ -158,12 +158,21 @@ class-grade-calculator/
 
 ### 2026-11-27
 - Initial attempts to student's screen.
+
+### 2026-11-28
+- Help screen done and exit program command.
 ---
 
 ## 🔗 References (if new knowledge)
 [Clear the terminal in python](https://stackoverflow.com/questions/2084508/clear-the-terminal-in-python)
 
 [How do i pad a string with zeros?](https://stackoverflow.com/questions/339007/how-do-i-pad-a-string-with-zeros)
+
+[Check if item is in an array list](https://stackoverflow.com/questions/11251709/check-if-item-is-in-an-array-list)
+
+[Switch Case](https://www.geeksforgeeks.org/python/switch-case-in-python-replacement/)
+
+[Classes](https://www.w3schools.com/python/python_classes.asp)
 
 ---
 
