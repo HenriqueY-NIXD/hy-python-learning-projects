@@ -174,6 +174,8 @@ class-grade-calculator/
 
 [Classes](https://www.w3schools.com/python/python_classes.asp)
 
+[How to round up a number](https://stackoverflow.com/questions/2356501/how-do-you-round-up-a-number)
+
 ---
 
 ## 🔙 Navigation

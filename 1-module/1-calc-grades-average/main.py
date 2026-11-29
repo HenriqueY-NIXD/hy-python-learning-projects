@@ -1,16 +1,17 @@
 import os
+import math
 
 def clear():
     os.system("cls" if os.name == "nt" else "clear")
 
 
 students = [
-    "a", "b", "c", "d", "e", "f", "g", "h", "i", "j"
+    "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k"
 ]
 
-current_page = 1
+current_page = 0
 students_length = len(students)
-students_max_length = int(students_length / 10) if students_length != 0 else 1
+students_max_length = math.ceil(students_length / 10) if students_length != 0 else 0
 qt_max_selection_screen_students = 10
 
 class Command():
@@ -36,13 +37,14 @@ message = ''
 while True:
     clear()
 
-    print('\n Students '+ str(current_page) + '/' + str(students_max_length) + '\n\n')
+    print('\n Students '+ str(current_page+1) + '/' + str(students_max_length) + '\n\n')
 
     for i in range(qt_max_selection_screen_students):
-        if len(students) < 10 or i > len(students):
-            break
+        if ((current_page * 10)) + i + 1 > len(students):
+            print()
+            continue
 
-        print(' ' + f"{i+1:0>2}" + ' - ' + students[i])
+        print(' ' + f"{i+1:0>2}" + ' - ' + students[(current_page * 10) + i])
 
     if message != '':
         print(message)
@@ -57,6 +59,12 @@ while True:
         message = ''
 
     match command:
+        case '<':
+            if current_page > 0:
+                current_page -= 1
+        case '>':
+            if students_max_length >= (current_page * 10):
+                current_page += 1
         case '-h':
             manual_message = ''
             while command != 'exit':
