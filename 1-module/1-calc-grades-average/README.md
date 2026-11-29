@@ -161,6 +161,9 @@ class-grade-calculator/
 
 ### 2026-11-28
 - Help screen done and exit program command.
+
+### 2026-11-29
+- Previous and foward command.
 ---
 
 ## 🔗 References (if new knowledge)
