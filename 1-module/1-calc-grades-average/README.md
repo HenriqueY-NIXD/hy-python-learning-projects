@@ -113,7 +113,7 @@ Class average: 6.22
 - [ ] student deletion
 - [ ] student selection
 - [ ] student's grade change
-- [ ] students summary
+- [X] students summary
 - [ ] **Extra — Persistence:** save and load the class from a JSON file, so data survives between runs.
 
 ## 🚀 Getting Started
