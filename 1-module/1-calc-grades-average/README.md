@@ -134,6 +134,7 @@ python main.py
 ```text
 class-grade-calculator/
 ├── main.py            # functions + main()
+├──students.py         # students functions
 └── README.md
 ```
 
@@ -164,6 +165,10 @@ class-grade-calculator/
 
 ### 2026-11-29
 - Previous and foward command.
+
+### 2026-12-07
+- Summary screen, depracated OS usage and student overhall.
+
 ---
 
 ## 🔗 References (if new knowledge)
@@ -178,6 +183,28 @@ class-grade-calculator/
 [Classes](https://www.w3schools.com/python/python_classes.asp)
 
 [How to round up a number](https://stackoverflow.com/questions/2356501/how-do-you-round-up-a-number)
+
+[Modules](https://www.w3schools.com/python/python_modules.asp)
+
+[Longest string in list](https://www.geeksforgeeks.org/python/python-longest-string-in-list/)
+
+[Repeat String](https://stackoverflow.com/questions/3391076/repeat-string-to-a-certain-length)
+
+[How do python functions handle the types of parameters that you pass in](https://stackoverflow.com/questions/2489669/how-do-python-functions-handle-the-types-of-parameters-that-you-pass-in)
+
+[Dictionaries](https://docs.python.org/3/tutorial/datastructures.html#dictionaries)
+
+[@property](https://pythonacademy.com.br/blog/como-utilizar-property-no-python)
+
+[sum()](https://www.w3schools.com/python/ref_func_sum.asp)
+
+[Generator expression](https://docs.python.org/3/tutorial/classes.html#generator-expressions)
+
+[Replacing OS system (os.system depracated)](https://docs.python.org/3/library/subprocess.html#replacing-os-system)
+
+[Enumerate()](https://docs.python.org/3/builtins/functions.html#enumerate)
+
+[Padding 00](https://docs.python.org/3/library/string.html#format-specification-mini-language)
 
 ---
 

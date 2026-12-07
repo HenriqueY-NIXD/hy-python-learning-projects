@@ -1,12 +1,14 @@
 import os
 import math
+import subprocess
+from students import Student, summary
 
 def clear():
-    os.system("cls" if os.name == "nt" else "clear")
+    subprocess.run("cls" if os.name == "nt" else "clear", shell=True)
 
 
 students = [
-    "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k"
+    Student(name) for name in "abcdefghijk"
 ]
 
 current_page = 0
@@ -44,7 +46,7 @@ while True:
             print()
             continue
 
-        print(' ' + f"{i+1:0>2}" + ' - ' + students[(current_page * 10) + i])
+        print(' ' + f"{i+1:0>2}" + ' - ' + students[(current_page * 10) + i].name)
 
     if message != '':
         print(message)
@@ -66,7 +68,6 @@ while True:
             if students_max_length >= (current_page * 10):
                 current_page += 1
         case '-h':
-            manual_message = ''
             while command != 'exit':
                 clear()
 
@@ -76,6 +77,24 @@ while True:
 
                 for i in commands:
                     print(f"- Type {i.syntax} {i.description}")
+
+                if manual_message != '':
+                    print(manual_message)
+                else:
+                    print('\n')
+
+                if command != 'exit':
+                    manual_message = '\n Invalid Command!'
+                else:
+                    manual_message = ''
+
+                command = input('\n Type "exit" to leave manual: ')
+        case '?':
+            manual_message = ''
+            while command != 'exit':
+                clear()
+
+                summary(students)
 
                 if manual_message != '':
                     print(manual_message)
