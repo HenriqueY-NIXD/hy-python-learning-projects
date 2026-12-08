@@ -48,6 +48,7 @@ class Command():
 commands = [
     Command('>', 'to next page'),
     Command('<', 'to previous page'),
+    Command('+', 'to create a student'),
     Command('!', 'to delete a student'),
     Command('?', 'to summarize grades'),
     Command('-h', 'for help manual'),

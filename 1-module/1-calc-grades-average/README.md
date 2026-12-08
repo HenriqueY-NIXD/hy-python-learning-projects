@@ -34,6 +34,7 @@ Student: -h
 - Type a student by name or "ID:<id>" to select a student by ID
 - Type ">" to next page 
 - Type "<" to previous page 
+- Type "+" to create a student
 - Type "!" to delete a student
 - Type "?" to summarize grades
 - Type "-h" for help manual
