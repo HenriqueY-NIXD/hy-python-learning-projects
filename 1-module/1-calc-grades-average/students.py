@@ -12,6 +12,9 @@ class Student:
     def set_grade(self, subject, grade):
         self.grades[subject] = grade
 
+    def get_grade(self, subject):
+        return self.grades[subject]
+
     @property
     def average(self):
         return sum(self.grades.values()) / len(self.grades)

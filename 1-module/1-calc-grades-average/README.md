@@ -169,6 +169,9 @@ class-grade-calculator/
 ### 2026-12-07
 - Summary screen, depracated OS usage and student overhall.
 
+### 2026-12-08
+- Deletion screen and lower() bug.
+
 ---
 
 ## 🔗 References (if new knowledge)
@@ -205,6 +208,12 @@ class-grade-calculator/
 [Enumerate()](https://docs.python.org/3/builtins/functions.html#enumerate)
 
 [Padding 00](https://docs.python.org/3/library/string.html#format-specification-mini-language)
+
+[ENUM Value](https://docs.python.org/3/library/enum.html#enum.Enum.value)
+
+[String concatenation with (f"")](https://4geeks.com/en/how-to/how-to-concatenate-strings-on-python)
+
+[next](https://docs.python.org/3/builtins/functions.html#next)
 
 ---
 

@@ -1,11 +1,35 @@
 import os
 import math
 import subprocess
-from students import Student, summary
+from enum import Enum
+from students import Student, Subject, summary
+
+class Page(Enum):
+    HOME = '\n - Home -\n'
+    DELETION = '\n - Deletion Mode -\n'
 
 def clear():
     subprocess.run("cls" if os.name == "nt" else "clear", shell=True)
 
+def print_home():
+    print(page)
+    print('\n Students '+ str(current_page+1) + '/' + str(students_max_length) + '\n\n')
+    
+    for i in range(qt_max_selection_screen_students):
+        if ((current_page * 10)) + i + 1 > len(students):
+            print()
+            continue
+
+        print(' ' + f"{i+1:0>2}" + ' - ' + students[(current_page * 10) + i].name)
+
+def print_student(student):
+    print(page)
+    print(f'\n Student: {student.name}')
+
+    for subject in Subject:
+        print(f" {subject.value}: {student.get_grade(subject)}")
+
+    print(f'\n Average: {student.average}')
 
 students = [
     Student(name) for name in "abcdefghijk"
@@ -35,25 +59,19 @@ for i in commands:
     command_syntaxes.append(i.syntax)
 
 message = ''
+page = Page.HOME.value
 
 while True:
     clear()
 
-    print('\n Students '+ str(current_page+1) + '/' + str(students_max_length) + '\n\n')
-
-    for i in range(qt_max_selection_screen_students):
-        if ((current_page * 10)) + i + 1 > len(students):
-            print()
-            continue
-
-        print(' ' + f"{i+1:0>2}" + ' - ' + students[(current_page * 10) + i].name)
+    print_home()
 
     if message != '':
         print(message)
     else:
         print('\n')
 
-    command = input('\n Type student or command (Type -h for manual): ')
+    command = input('\n Type student or command (Type -h for manual): ').lower()
 
     if command not in command_syntaxes:
         message = '\n Invalid Command!'
@@ -68,6 +86,7 @@ while True:
             if students_max_length >= (current_page * 10):
                 current_page += 1
         case '-h':
+            command = ''
             while command != 'exit':
                 clear()
 
@@ -88,9 +107,12 @@ while True:
                 else:
                     manual_message = ''
 
-                command = input('\n Type "exit" to leave manual: ')
+                command = input('\n Type "exit" to leave manual: ').lower()
+
+            command = ''
         case '?':
             manual_message = ''
+            command = ''
             while command != 'exit':
                 clear()
 
@@ -106,7 +128,52 @@ while True:
                 else:
                     manual_message = ''
 
-                command = input('\n Type "exit" to leave manual: ')
+                command = input('\n Type "exit" to leave manual: ').lower()
+
+            command = ''
+        case '!':
+            page = Page.DELETION.value
+            manual_message = ''
+            command = ''
+            student = None
+
+            while command != '!' and student == None:
+                clear()
+
+                print_home()
+
+                if manual_message != '':
+                    print(manual_message)
+                else:
+                    print('\n')
+    
+                if command != '!' and student == None:
+                    manual_message = '\n Invalid Command or Name!'
+                else:
+                    manual_message = ''
+
+                command = input('\n Type name of student for deletion or "!" to leave deletion mode: ').lower()
+
+                if command != '!':
+                    student = next((s for s in students if s.name == command), None)
+            
+            if command == '!':
+                page = Page.HOME.value
+            else:
+                command = ''
+                
+                while command != 'y' and command != 'n':
+                    clear()
+
+                    print_student(student)
+                    command = input(f'\n Do you really want to delete {student.name}\'s grade (Y/n)? ').lower()
+
+                    if command == 'y':
+                        students.remove(student)
+
+                command = ''
+                manual_message = ''
+                page = Page.HOME.value
         case '-x':
             break
 
