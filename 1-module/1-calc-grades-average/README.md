@@ -107,7 +107,7 @@ Class average: 6.22
 
 ### Features
 
-- [ ] student selection screen (max 10 students)
+- [X] student selection screen (max 10 students)
 - [X] help screen 
 - [ ] student creation
 - [X] student deletion
