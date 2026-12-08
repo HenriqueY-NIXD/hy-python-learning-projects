@@ -7,6 +7,7 @@ from students import Student, Subject, summary
 class Page(Enum):
     HOME = '\n - Home -\n'
     DELETION = '\n - Deletion Mode -\n'
+    CREATION = '\n - Creation Mode -\n'
 
 def clear():
     subprocess.run("cls" if os.name == "nt" else "clear", shell=True)
@@ -16,11 +17,12 @@ def print_home():
     print('\n Students '+ str(current_page+1) + '/' + str(students_max_length) + '\n\n')
     
     for i in range(qt_max_selection_screen_students):
-        if ((current_page * 10)) + i + 1 > len(students):
+        current_student_index = (current_page * 10) + (i + 1)
+        if current_student_index > len(students):
             print()
             continue
 
-        print(' ' + f"{i+1:0>2}" + ' - ' + students[(current_page * 10) + i].name)
+        print(' ' + f"{current_student_index:0>2}" + ' - ' + students[(current_page * 10) + i].name)
 
 def print_student(student):
     print(page)
@@ -93,10 +95,10 @@ while True:
 
                 print('\n Commands:')
 
-                print('- Type a student by name or "ID:<id>" to select a student by ID')
+                print(' Type a student by name or "ID:<id>" to select a student by ID')
 
                 for i in commands:
-                    print(f"- Type {i.syntax} {i.description}")
+                    print(f" Type {i.syntax} {i.description}")
 
                 if manual_message != '':
                     print(manual_message)
@@ -132,6 +134,47 @@ while True:
                 command = input('\n Type "exit" to leave manual: ').lower()
 
             command = ''
+        case '+':
+            page = Page.CREATION.value
+            manual_message = ''
+            command = ''
+
+            while True:
+                clear()
+
+                print_home()
+
+                if manual_message != '':
+                    print(manual_message)
+                else:
+                    print('\n')
+
+                command = input('\n Type name of student to create or "exit" to leave creation mode: ').lower()
+
+                invalid_commands = {c.syntax for c in commands} | {'y', 'n'}
+
+                if command != 'exit' and command in invalid_commands:
+                    manual_message = '\n Invalid Command or Name!'
+                elif command == 'exit' or command not in invalid_commands:
+                    break
+                
+            if command != 'exit':
+                student_name = command
+                command = ''
+                
+                while command != 'y' and command != 'n':
+                    clear()
+
+                    print_student(Student(student_name))
+                    command = input(f'\n Do you really want to create \"{student_name}\" (Y/n)? ').lower()
+
+                    if command == 'y':
+                        students.append(Student(student_name))
+                        students.sort(key=lambda s: s.name)
+
+            command = ''
+            manual_message = ''
+            page = Page.HOME.value
         case '!':
             page = Page.DELETION.value
             manual_message = ''
@@ -158,23 +201,21 @@ while True:
                 if command != '!':
                     student = next((s for s in students if s.name == command), None)
             
-            if command == '!':
-                page = Page.HOME.value
-            else:
+            if command != '!':
                 command = ''
                 
                 while command != 'y' and command != 'n':
                     clear()
 
                     print_student(student)
-                    command = input(f'\n Do you really want to delete {student.name}\'s grade (Y/n)? ').lower()
+                    command = input(f'\n Do you really want to delete \"{student.name}\" (Y/n)? ').lower()
 
                     if command == 'y':
                         students.remove(student)
 
-                command = ''
-                manual_message = ''
-                page = Page.HOME.value
+            command = ''
+            manual_message = ''
+            page = Page.HOME.value
         case '-x':
             break
 

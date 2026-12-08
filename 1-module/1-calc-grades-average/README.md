@@ -110,7 +110,7 @@ Class average: 6.22
 
 - [X] student selection screen (max 10 students)
 - [X] help screen 
-- [ ] student creation
+- [X] student creation
 - [X] student deletion
 - [ ] student selection
 - [ ] student's grade change
@@ -171,7 +171,7 @@ class-grade-calculator/
 - Summary screen, depracated OS usage and student overhall.
 
 ### 2026-12-08
-- Deletion screen and lower() bug.
+- Deletion screen, creation screen and student listing index and lower() bug.
 
 ---
 
@@ -215,6 +215,10 @@ class-grade-calculator/
 [String concatenation with (f"")](https://4geeks.com/en/how-to/how-to-concatenate-strings-on-python)
 
 [next](https://docs.python.org/3/builtins/functions.html#next)
+
+[Sorting](https://docs.python.org/3/howto/sorting.html)
+
+[Sets](https://docs.python.org/3/tutorial/datastructures.html#sets)
 
 ---
 
