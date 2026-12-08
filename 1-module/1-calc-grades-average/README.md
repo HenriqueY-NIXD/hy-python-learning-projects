@@ -4,7 +4,7 @@
 
 | Status | Python | Started | Last updated |
 |---|---|---|---|
-| 🟢 Working | 3.12 | 2026-11-25 | 2026-11-28 |
+| 🟢 Working | 3.12 | 2026-11-25 | 2026-12-08 |
 
 ---
 
@@ -110,7 +110,7 @@ Class average: 6.22
 - [ ] student selection screen (max 10 students)
 - [X] help screen 
 - [ ] student creation
-- [ ] student deletion
+- [X] student deletion
 - [ ] student selection
 - [ ] student's grade change
 - [X] students summary
