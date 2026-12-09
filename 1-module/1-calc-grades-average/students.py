@@ -1,4 +1,5 @@
 from enum import Enum
+from colors import CYAN, RESET, YELLOW, RED
 
 class Subject(Enum):
     MATH = 'Math'
@@ -28,14 +29,22 @@ class Student:
         else:
             return 'Make-up exam'
 
+def status_color(grade):
+    if grade >= 7:
+        return CYAN
+    elif grade < 5:
+        return RED
+    else:
+        return YELLOW
+    
 def summary(students):
-    print('\n --- Class Report ---\n')
+    print(f'\n {CYAN}--- Class Report ---{RESET}\n')
 
     width = max((len(s.name) for s in students), default=0)
     summary = sum(s.average for s in students) / len(students) if len(students) > 0 else 0.0
 
     for i, s in enumerate(students, start = 1):
         remaining_string_space = width - len(s.name)
-        print(f" {i:02d}. {s.name}{' '*remaining_string_space} | Average: {s.average:.2f}")
+        print(f" {YELLOW}{i:02d}.{RESET} {s.name}{' '*remaining_string_space} | Average: {status_color(s.average)}{s.average:.2f}{RESET}")
 
-    print(f'\n Class average: {summary:.2f}')
+    print(f'\n Class average: {status_color(summary)}{summary:.2f}{RESET}')

@@ -31,7 +31,7 @@ Type student or command (Type -h for manual): _
 #### Help screen
 ```text
 Student: -h
-- Type a student by name or "ID:<id>" to select a student by ID
+- Type a student by name to select
 - Type ">" to next page 
 - Type "<" to previous page 
 - Type "+" to create a student
@@ -173,7 +173,7 @@ class-grade-calculator/
 - Deletion screen, creation screen and student listing index and lower() bug.
 
 ### 2026-12-09
-- Change grade screen
+- Change grade screen and color scheme
 
 ---
 
@@ -223,6 +223,9 @@ class-grade-calculator/
 [Sets](https://docs.python.org/3/tutorial/datastructures.html#sets)
 
 [questionary: select](https://questionary.readthedocs.io/en/stable/pages/types.html#select)
+
+[Colors](https://stackoverflow.com/questions/287871/how-do-i-print-colored-text-to-the-terminal)
+
 ---
 
 ## 🔙 Navigation
