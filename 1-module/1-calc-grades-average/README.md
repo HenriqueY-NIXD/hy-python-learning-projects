@@ -65,8 +65,6 @@ Type student or command (Type -h for manual): _
 ```text
 Type student or command (Type -h for manual): ANA
 
-Select student "ANA"? (Y/n)
-
 Student: ANA
 Math: 0.0
 English: 0.0
@@ -82,15 +80,16 @@ Do you want to change ANA's grade (Y/n)? Y
 
 Math: 0.0 <-
 English: 0.0
-[ Save grades ]
+[ Leave ]
 
-Math: _
 ✘ Invalid grade: must be between 0 and 10.
+
+New grade: _
 Math: 10.0
 
 Math: 10.0 
 English: 0.0
-[ Save grades ] <-
+[ Leave ] <-
 ```
 
 #### Summary
@@ -112,8 +111,8 @@ Class average: 6.22
 - [X] help screen 
 - [X] student creation
 - [X] student deletion
-- [ ] student selection
-- [ ] student's grade change
+- [X] student selection
+- [X] student's grade change
 - [X] students summary
 - [ ] **Extra — Persistence:** save and load the class from a JSON file, so data survives between runs.
 
@@ -173,6 +172,9 @@ class-grade-calculator/
 ### 2026-12-08
 - Deletion screen, creation screen and student listing index and lower() bug.
 
+### 2026-12-09
+- Change grade screen
+
 ---
 
 ## 🔗 References (if new knowledge)
@@ -220,6 +222,7 @@ class-grade-calculator/
 
 [Sets](https://docs.python.org/3/tutorial/datastructures.html#sets)
 
+[questionary: select](https://questionary.readthedocs.io/en/stable/pages/types.html#select)
 ---
 
 ## 🔙 Navigation

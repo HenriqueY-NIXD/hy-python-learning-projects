@@ -36,6 +36,6 @@ def summary(students):
 
     for i, s in enumerate(students, start = 1):
         remaining_string_space = width - len(s.name)
-        print(f" {i:02d}. {s.name}{' '*remaining_string_space} | Average: {s.average}")
+        print(f" {i:02d}. {s.name}{' '*remaining_string_space} | Average: {s.average:.2f}")
 
-    print(f'\n Class average: {summary}')
+    print(f'\n Class average: {summary:.2f}')

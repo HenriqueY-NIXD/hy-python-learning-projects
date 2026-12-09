@@ -3,11 +3,14 @@ import math
 import subprocess
 from enum import Enum
 from students import Student, Subject, summary
+import questionary
+from questionary import Choice
 
 class Page(Enum):
     HOME = '\n - Home -\n'
     DELETION = '\n - Deletion Mode -\n'
     CREATION = '\n - Creation Mode -\n'
+    SELECTION = '\n - Selection Mode -\n'
 
 def clear():
     subprocess.run("cls" if os.name == "nt" else "clear", shell=True)
@@ -76,7 +79,7 @@ while True:
 
     command = input('\n Type student or command (Type -h for manual): ').lower()
 
-    if command not in command_syntaxes:
+    if command not in command_syntaxes and command not in (s.name for s in students):
         message = '\n Invalid Command!'
     else:
         message = ''
@@ -218,6 +221,69 @@ while True:
             page = Page.HOME.value
         case '-x':
             break
+        case _:
+            student = next((s for s in students if s.name == command), None)
 
+            if student == None:
+                break
 
+            page = Page.SELECTION.value
+            manual_message = ''
+            command = ''
+
+            while command != 'y':
+                clear()
+
+                print_student(student)
+                command = input(f'\n Do you want to change \"{student.name}\"\'s grade (N/y)? ').lower()
+
+                if command == 'n':
+                    break
+
+                while True:
+                    clear()
+                    print(page)
+
+                    choice = questionary.select(
+                        f"\n Change {student.name}'s grade:",
+                        choices=[Choice(f' {g.value}: {student.get_grade(g)}', value=g) for g in student.grades]
+                        + [Choice(' [ Leave ]', value='leave')],
+                    ).ask()
+
+                    if choice in ('leave', None):
+                        break
+
+                    while True:
+                        clear()
+                        print(page)
+
+                        if manual_message == '':
+                            print()
+                        else:
+                            print(manual_message)
+
+                        print(f"\n {choice.value}: {student.get_grade(choice)}")
+                        grade = input('\n New grade: ').replace(',', '.')
+                        
+                        if grade.strip().replace(' ', '') == '':
+                            break
+
+                        try:
+                            new_grade = float(grade)
+
+                            if not 0 <= new_grade <= 10:
+                               raise ValueError()
+                        except ValueError:
+                            manual_message = ' Grade must be valid number between 0 and 10.'
+                            continue
+
+                        if new_grade is not None:
+                            student.set_grade(choice, float(new_grade))
+                            break
+
+                    manual_message = ''
+
+            command = ''
+            manual_message = ''
+            page = Page.HOME.value
 clear()
