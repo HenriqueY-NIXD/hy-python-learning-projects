@@ -1,3 +1,4 @@
+from file import load, save
 import os
 import math
 import subprocess
@@ -19,11 +20,19 @@ def clear():
 def print_home():
     print(f"{CYAN}{page}{RESET}")
     print(f"\n Students {GREEN}{str(current_page+1)}{RESET}/{str(students_max_length)}\n\n")
+
+    is_already_notified = False
     
     for i in range(qt_max_selection_screen_students):
         current_student_index = (current_page * 10) + (i + 1)
+
         if current_student_index > len(students):
-            print()
+            if len(students) != 0 or is_already_notified:
+                print()
+            else:
+                print(' No students registered...')
+                is_already_notified = True
+
             continue
 
         print(f" {YELLOW}{current_student_index:0>2}{RESET} - {students[(current_page * 10) + i].name}")
@@ -37,13 +46,11 @@ def print_student(student):
 
     print(f'\n {YELLOW}Average: {status_color(student.average)}{student.average}{RESET}')
 
-students = [
-    Student(name) for name in "abcdefghijk"
-]
+students = load()
 
 current_page = 0
 students_length = len(students)
-students_max_length = math.ceil(students_length / 10) if students_length != 0 else 0
+students_max_length = math.ceil(students_length / 10) if students_length != 0 else 1
 qt_max_selection_screen_students = 10
 
 class Command():
@@ -168,15 +175,17 @@ while True:
                 student_name = command
                 command = ''
                 
-                while command != 'y' and command != 'n':
+                while command != 'n':
                     clear()
 
                     print_student(Student(student_name))
                     command = input(f'\n Do you really want to create {CYAN}\"{student_name}\"{RESET} ({GREEN}Y{RESET}/{RED}n{RESET})? ').lower()
 
-                    if command == 'y':
+                    if command == 'y' or command.strip() == '':
                         students.append(Student(student_name))
                         students.sort(key=lambda s: s.name)
+                        save(students)
+                        break
 
             command = ''
             manual_message = ''
@@ -210,14 +219,15 @@ while True:
             if command != '!':
                 command = ''
                 
-                while command != 'y' and command != 'n':
+                while command != 'n':
                     clear()
 
                     print_student(student)
                     command = input(f'\n Do you really want to delete {CYAN}\"{student.name}\"{RESET} ({GREEN}Y{RESET}/{RED}n{RESET})? ').lower()
 
-                    if command == 'y':
+                    if command == 'y' or command.strip() == '':
                         students.remove(student)
+                        break
 
             command = ''
             manual_message = ''
@@ -228,7 +238,7 @@ while True:
             student = next((s for s in students if s.name == command), None)
 
             if student == None:
-                break
+                continue
 
             page = Page.SELECTION.value
             manual_message = ''
@@ -240,7 +250,7 @@ while True:
                 print_student(student)
                 command = input(f'\n Do you want to change {CYAN}{student.name}\'s{RESET} grade ({RED}N{RESET}/{GREEN}y{RESET})? ').lower()
 
-                if command == 'n':
+                if command == 'n' or command.strip() == '':
                     break
 
                 while True:
@@ -290,6 +300,7 @@ while True:
 
                         if new_grade != None:
                             student.set_grade(choice, float(new_grade))
+                            save(students)
                             break
 
                     manual_message = ''

@@ -6,9 +6,9 @@ class Subject(Enum):
     ENGLISH = 'English'
 
 class Student:
-    def __init__(self, name):
+    def __init__(self, name, grades=None):
         self.name = name
-        self.grades = { subject: 0.0 for subject in Subject }
+        self.grades = grades if grades is not None else { subject: 0.0 for subject in Subject }
 
     def set_grade(self, subject, grade):
         self.grades[subject] = grade

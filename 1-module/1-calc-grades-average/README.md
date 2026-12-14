@@ -4,7 +4,7 @@
 
 | Status | Python | Started | Last updated |
 |---|---|---|---|
-| 🟢 Working | 3.12 | 2026-11-25 | 2026-12-09 |
+| 🟢 Working | 3.13 | 2026-11-25 | 2026-12-14 |
 
 ---
 
@@ -114,7 +114,7 @@ Class average: 6.22
 - [X] student selection
 - [X] student's grade change
 - [X] students summary
-- [ ] **Extra — Persistence:** save and load the class from a JSON file, so data survives between runs.
+- [X] **Extra — Persistence:** save and load the class from a JSON file, so data survives between runs.
 
 ## 🚀 Getting Started
 
@@ -123,18 +123,27 @@ Class average: 6.22
 python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 
-# 2. Run
+# 2. Install dependencies
+pip install questionary
+
+# 3. Run
 python main.py
 ```
+
+> Students are saved in `students.json`. The file is created on the first save.
 
 ---
 
 ## 📁 Project Structure
 
 ```text
-class-grade-calculator/
-├── main.py            # functions + main()
-├──students.py         # students functions
+1-calc-grades-average/
+├── main.py            # screens, commands and main loop
+├── students.py        # Student class, Subject enum and summary
+├── file.py            # load and save students (JSON)
+├── colors.py          # terminal color codes
+├── students.json      # saved data (ignored by Git)
+├── .gitignore
 └── README.md
 ```
 
@@ -174,6 +183,12 @@ class-grade-calculator/
 
 ### 2026-12-09
 - Change grade screen and color scheme
+
+### 2026-12-10
+- ENTER key logic for standard answer
+
+### 2026-12-14
+- JSON save and load, gitignore and no students registered message
 
 ---
 
@@ -225,6 +240,10 @@ class-grade-calculator/
 [questionary: select](https://questionary.readthedocs.io/en/stable/pages/types.html#select)
 
 [Colors](https://stackoverflow.com/questions/287871/how-do-i-print-colored-text-to-the-terminal)
+
+[with](https://www.geeksforgeeks.org/python/with-statement-in-python/)
+
+[JSON in python](https://docs.python.org/3/library/json.html)
 
 ---
 
