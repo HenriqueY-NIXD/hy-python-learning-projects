@@ -42,7 +42,7 @@ def summary(students):
         return
 
     width = max((len(s.name) for s in students), default=0)
-    summary = sum(s.average for s in students) / len(students) if len(students) > 0 else 0.0
+    summary = sum(s.average for s in students) / len(students)
 
     for i, s in enumerate(students, start = 1):
         remaining_string_space = width - len(s.name)

@@ -49,8 +49,6 @@ def print_student(student):
 students = load()
 
 current_page = 0
-students_length = len(students)
-students_max_length = math.ceil(students_length / 10) if students_length != 0 else 1
 qt_max_selection_screen_students = 10
 
 class Command():
@@ -87,7 +85,7 @@ while True:
     else:
         print('\n')
 
-    command = input(f"\n Type a {GREEN}student's name{RESET} or a {GREEN}command{RESET} (Type {GREEN}-h{RESET} for manual): ").lower()
+    command = input(f"\n Type a {GREEN}student's name{RESET} or a {GREEN}command{RESET} (Type {GREEN}-h{RESET} for manual): ").strip().lower()
 
     if command not in command_syntaxes and command not in (s.name for s in students):
         message = RED + '\n Invalid Command!' + RESET
@@ -214,7 +212,7 @@ while True:
                 else:
                     manual_message = ''
 
-                command = input(f"\n Type a {GREEN}student's name{RESET} for deletion or {GREEN}\"!\"{RESET} to leave deletion mode: ").lower()
+                command = input(f"\n Type a {GREEN}student's name{RESET} for deletion or {GREEN}\"!\"{RESET} to leave deletion mode: ").strip().lower()
 
                 if command != '!':
                     student = next((s for s in students if s.name.lower() == command), None)
@@ -304,10 +302,9 @@ while True:
                             manual_message = f" {RED}Grade must be valid number between {WHITE}0 {RED}and {WHITE}10{RED}.{RESET}"
                             continue
 
-                        if new_grade != None:
-                            student.set_grade(choice, float(new_grade))
-                            save(students)
-                            break
+                        student.set_grade(choice, float(new_grade))
+                        save(students)
+                        break
 
                     manual_message = ''
 
