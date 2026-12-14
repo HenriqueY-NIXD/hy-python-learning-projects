@@ -76,6 +76,9 @@ message = ''
 page = Page.HOME.value
 
 while True:
+    students_max_length = max(1, math.ceil(len(students) / 10))
+    current_page = min(current_page, students_max_length - 1)
+
     clear()
     print_home()
 
@@ -160,9 +163,9 @@ while True:
                 else:
                     print('\n')
 
-                command = input(f"\n Type a {GREEN}student's name{RESET} to create or {GREEN}\"exit\"{RESET} to leave creation mode: ").lower()
+                command = input(f"\n Type a {GREEN}student's name{RESET} to create or {GREEN}\"exit\"{RESET} to leave creation mode: ").strip().lower()
 
-                invalid_commands = {c.syntax for c in commands} | {'y', 'n'}
+                invalid_commands = {c.syntax for c in commands} | {'y', 'n', ''}
 
                 if command != 'exit' and command in (s.name for s in students):
                     manual_message = RED + f'\n Student {CYAN}"{command}"{RED} already exists!' + RESET
@@ -253,7 +256,7 @@ while True:
                 print_student(student)
                 command = input(f'\n Do you want to change {CYAN}{student.name}\'s{RESET} grade ({RED}N{RESET}/{GREEN}y{RESET})? ').lower()
 
-                if command == 'n' or command.strip() == '':
+                if command != 'y':
                     break
 
                 while True:

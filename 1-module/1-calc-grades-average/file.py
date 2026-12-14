@@ -1,8 +1,8 @@
 import json
-
 from students import Student, Subject
+from pathlib import Path
 
-PATH = 'students.json'
+PATH = Path(__file__).parent / 'students.json'
 
 def save(students):
     data = [
@@ -16,6 +16,8 @@ def load():
     try:
         with open(PATH, encoding='utf-8') as file:
             data = json.load(file)
+    except json.JSONDecodeError:
+        raise SystemExit(' students.json is broken. Fix it or delete it.')
     except FileNotFoundError:
         return []
 
