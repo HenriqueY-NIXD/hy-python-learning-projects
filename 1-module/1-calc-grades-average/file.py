@@ -1,6 +1,6 @@
 import json
 
-from students import Student
+from students import Student, Subject
 
 PATH = 'students.json'
 
@@ -22,7 +22,8 @@ def load():
     students = []
 
     for item in data:
-        student = Student(item['name'], item['grades'])
+        grades = {s: item['grades'].get(s.value, 0.0) for s in Subject }
+        student = Student(item['name'], grades)
 
         students.append(student)
 

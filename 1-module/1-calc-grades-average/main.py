@@ -96,7 +96,7 @@ while True:
             if current_page > 0:
                 current_page -= 1
         case '>':
-            if students_max_length >= (current_page * 10):
+            if current_page+1 < students_max_length:
                 current_page += 1
         case '-h':
             command = ''
@@ -223,10 +223,13 @@ while True:
                     clear()
 
                     print_student(student)
-                    command = input(f'\n Do you really want to delete {CYAN}\"{student.name}\"{RESET} ({GREEN}Y{RESET}/{RED}n{RESET})? ').lower()
+                    command = input(f'\n Do you really want to delete {CYAN}\"{student.name}\"{RESET} ({RED}N{RESET}/{GREEN}y{RESET})? ').lower()
 
-                    if command == 'y' or command.strip() == '':
+                    if command == 'y':
                         students.remove(student)
+                        save(students)
+                        break
+                    elif command.strip() == '':
                         break
 
             command = ''
