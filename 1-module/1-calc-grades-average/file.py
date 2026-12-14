@@ -12,7 +12,6 @@ def save(students):
 
     with open(PATH, 'w', encoding='utf-8') as file:
         json.dump(data, file, indent=2)
-
 def load():
     try:
         with open(PATH, encoding='utf-8') as file:

@@ -4,7 +4,7 @@
 
 | Status | Python | Started | Last updated |
 |---|---|---|---|
-| 🟢 Working | 3.13 | 2026-11-25 | 2026-12-14 |
+| 🟢 QA testing and bug Fixing | 3.13 | 2026-11-25 | 2026-12-14 |
 
 ---
 
@@ -188,7 +188,7 @@ python main.py
 - ENTER key logic for standard answer
 
 ### 2026-12-14
-- JSON save and load, gitignore and no students registered message
+- JSON save and load, gitignore and no students registered message (QA Start)
 
 ---
 
