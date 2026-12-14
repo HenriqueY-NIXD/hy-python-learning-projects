@@ -44,7 +44,7 @@ def print_student(student):
     for subject in Subject:
         print(f" {YELLOW}{subject.value}:{RESET} {student.get_grade(subject)}")
 
-    print(f'\n {YELLOW}Average: {status_color(student.average)}{student.average}{RESET}')
+    print(f'\n {YELLOW}Average: {status_color(student.average)}{student.average:.2f}{RESET}')
 
 students = load()
 
@@ -145,7 +145,7 @@ while True:
                 else:
                     manual_message = ''
 
-                command = input(f"\n Type {GREEN}\"exit\"{RESET} to leave manual: ").lower()
+                command = input(f"\n Type {GREEN}\"exit\"{RESET} to leave sumamry: ").lower()
 
             command = ''
         case '+':
@@ -163,13 +163,13 @@ while True:
                 else:
                     print('\n')
 
-                command = input(f"\n Type a {GREEN}student's name{RESET} to create or {GREEN}\"exit\"{RESET} to leave creation mode: ").strip().lower()
+                command = input(f"\n Type a {GREEN}student's name{RESET} to create or {GREEN}\"exit\"{RESET} to leave creation mode: ").strip()
 
                 invalid_commands = {c.syntax for c in commands} | {'y', 'n', ''}
 
-                if command != 'exit' and command in (s.name for s in students):
+                if command != 'exit' and command.lower() in (s.name.lower() for s in students):
                     manual_message = RED + f'\n Student {CYAN}"{command}"{RED} already exists!' + RESET
-                elif command != 'exit' and command in invalid_commands:
+                elif command != 'exit' and command.lower() in invalid_commands:
                     manual_message = RED + '\n Invalid Command or Name!' + RESET
                 elif command == 'exit' or command not in invalid_commands:
                     break
@@ -217,7 +217,7 @@ while True:
                 command = input(f"\n Type a {GREEN}student's name{RESET} for deletion or {GREEN}\"!\"{RESET} to leave deletion mode: ").lower()
 
                 if command != '!':
-                    student = next((s for s in students if s.name == command), None)
+                    student = next((s for s in students if s.name.lower() == command), None)
             
             if command != '!':
                 command = ''
@@ -241,7 +241,7 @@ while True:
         case '-x':
             break
         case _:
-            student = next((s for s in students if s.name == command), None)
+            student = next((s for s in students if s.name.lower() == command.lower()), None)
 
             if student == None:
                 continue

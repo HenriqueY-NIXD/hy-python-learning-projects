@@ -5,6 +5,16 @@ class Subject(Enum):
     MATH = 'Math'
     ENGLISH = 'English'
 
+def status_of(average):
+    if average >= 7:
+        return 'Passed'
+    if average >= 5:
+        return 'Make-up exam'
+    return 'Failed'
+
+def status_color(average):
+    return {'Passed': CYAN, 'Make-up exam': YELLOW, 'Failed': RED}[status_of(average)]
+
 class Student:
     def __init__(self, name, grades=None):
         self.name = name
@@ -16,16 +26,6 @@ class Student:
     def get_grade(self, subject):
         return self.grades[subject]
 
-    def status_of(average):
-        if average >= 7:
-            return 'Passed'
-        if average >= 5:
-            return 'Make-up exam'
-        return 'Failed'
-
-    def status_color(self, average):
-        return {'Passed': CYAN, 'Make-up exam': YELLOW, 'Failed': RED}[self.status_of(average)]
-
     @property
     def average(self):
         return round(sum(self.grades.values()) / len(self.grades), 2)
@@ -33,14 +33,6 @@ class Student:
     @property
     def status(self):
         return self.status_of(self.average)
-
-def status_color(grade):
-    if grade >= 7:
-        return CYAN
-    elif grade < 5:
-        return RED
-    else:
-        return YELLOW
     
 def summary(students):
     print(f'\n {CYAN}--- Class Report ---{RESET}\n')
