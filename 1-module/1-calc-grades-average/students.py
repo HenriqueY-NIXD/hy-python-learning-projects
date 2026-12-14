@@ -32,7 +32,7 @@ class Student:
 
     @property
     def status(self):
-        return self.status_of(self.average)
+        return status_of(self.average)
     
 def summary(students):
     print(f'\n {CYAN}--- Class Report ---{RESET}\n')
@@ -41,11 +41,11 @@ def summary(students):
         print(f' {RED}No students registered.{RESET}')
         return
 
-    width = max((len(s.name) for s in students), default=0)
-    summary = sum(s.average for s in students) / len(students)
+    width = max((len(s.name) for s in students))
+    summary_value = sum(s.average for s in students) / len(students)
 
     for i, s in enumerate(students, start = 1):
         remaining_string_space = width - len(s.name)
         print(f" {YELLOW}{i:02d}.{RESET} {s.name}{' '*remaining_string_space} | Average: {status_color(s.average)}{s.average:.2f}{RESET} | {s.status}")
 
-    print(f'\n Class average: {status_color(summary)}{summary:.2f}{RESET}')
+    print(f'\n Class average: {status_color(summary_value)}{summary_value:.2f}{RESET}')

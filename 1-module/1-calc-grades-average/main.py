@@ -8,6 +8,8 @@ import questionary
 from questionary import Choice, Style
 from colors import GREEN, RESET, CYAN, YELLOW, RED, WHITE
 
+qt_max_selection_screen_students = 10
+
 class Page(Enum):
     HOME = '\n - Home -\n'
     DELETION = '\n - Deletion Mode -\n'
@@ -24,7 +26,7 @@ def print_home():
     is_already_notified = False
     
     for i in range(qt_max_selection_screen_students):
-        current_student_index = (current_page * 10) + (i + 1)
+        current_student_index = (current_page * qt_max_selection_screen_students) + (i + 1)
 
         if current_student_index > len(students):
             if len(students) != 0 or is_already_notified:
@@ -35,7 +37,7 @@ def print_home():
 
             continue
 
-        print(f" {YELLOW}{current_student_index:0>2}{RESET} - {students[(current_page * 10) + i].name}")
+        print(f" {YELLOW}{current_student_index:0>2}{RESET} - {students[(current_page * qt_max_selection_screen_students) + i].name}")
 
 def print_student(student):
     print(CYAN + page + RESET)
@@ -49,7 +51,6 @@ def print_student(student):
 students = load()
 
 current_page = 0
-qt_max_selection_screen_students = 10
 
 class Command():
     def __init__(self, syntax, description):
@@ -74,7 +75,7 @@ message = ''
 page = Page.HOME.value
 
 while True:
-    students_max_length = max(1, math.ceil(len(students) / 10))
+    students_max_length = max(1, math.ceil(len(students) / qt_max_selection_screen_students))
     current_page = min(current_page, students_max_length - 1)
 
     clear()
@@ -87,7 +88,7 @@ while True:
 
     command = input(f"\n Type a {GREEN}student's name{RESET} or a {GREEN}command{RESET} (Type {GREEN}-h{RESET} for manual): ").strip().lower()
 
-    if command not in command_syntaxes and command not in (s.name for s in students):
+    if command not in command_syntaxes and command not in (s.name.lower() for s in students):
         message = RED + '\n Invalid Command!' + RESET
     else:
         message = ''
@@ -122,7 +123,7 @@ while True:
                 else:
                     manual_message = ''
 
-                command = input(f"\n Type {GREEN}\"exit\"{RESET} to leave manual: ").lower()
+                command = input(f"\n Type {GREEN}\"exit\"{RESET} to leave manual: ").strip().lower()
 
             command = ''
         case '?':
@@ -143,7 +144,7 @@ while True:
                 else:
                     manual_message = ''
 
-                command = input(f"\n Type {GREEN}\"exit\"{RESET} to leave sumamry: ").lower()
+                command = input(f"\n Type {GREEN}\"exit\"{RESET} to leave summary: ").strip().lower()
 
             command = ''
         case '+':
@@ -165,14 +166,14 @@ while True:
 
                 invalid_commands = {c.syntax for c in commands} | {'y', 'n', ''}
 
-                if command != 'exit' and command.lower() in (s.name.lower() for s in students):
+                if command.lower() != 'exit' and command.lower() in (s.name.lower() for s in students):
                     manual_message = RED + f'\n Student {CYAN}"{command}"{RED} already exists!' + RESET
-                elif command != 'exit' and command.lower() in invalid_commands:
+                elif command.lower() != 'exit' and command.lower() in invalid_commands:
                     manual_message = RED + '\n Invalid Command or Name!' + RESET
-                elif command == 'exit' or command not in invalid_commands:
+                elif command.lower() == 'exit' or command.lower() not in invalid_commands:
                     break
                 
-            if command != 'exit':
+            if command.lower() != 'exit':
                 student_name = command
                 command = ''
                 
@@ -180,11 +181,11 @@ while True:
                     clear()
 
                     print_student(Student(student_name))
-                    command = input(f'\n Do you really want to create {CYAN}\"{student_name}\"{RESET} ({GREEN}Y{RESET}/{RED}n{RESET})? ').lower()
+                    command = input(f'\n Do you really want to create {CYAN}\"{student_name}\"{RESET} ({GREEN}Y{RESET}/{RED}n{RESET})? ').strip().lower()
 
                     if command == 'y' or command.strip() == '':
                         students.append(Student(student_name))
-                        students.sort(key=lambda s: s.name)
+                        students.sort(key=lambda s: s.name.lower())
                         save(students)
                         break
 
@@ -224,7 +225,7 @@ while True:
                     clear()
 
                     print_student(student)
-                    command = input(f'\n Do you really want to delete {CYAN}\"{student.name}\"{RESET} ({RED}N{RESET}/{GREEN}y{RESET})? ').lower()
+                    command = input(f'\n Do you really want to delete {CYAN}\"{student.name}\"{RESET} ({RED}N{RESET}/{GREEN}y{RESET})? ').strip().lower()
 
                     if command == 'y':
                         students.remove(student)
@@ -252,7 +253,7 @@ while True:
                 clear()
 
                 print_student(student)
-                command = input(f'\n Do you want to change {CYAN}{student.name}\'s{RESET} grade ({RED}N{RESET}/{GREEN}y{RESET})? ').lower()
+                command = input(f'\n Do you want to change {CYAN}{student.name}\'s{RESET} grade ({RED}N{RESET}/{GREEN}y{RESET})? ').strip().lower()
 
                 if command != 'y':
                     break
@@ -302,7 +303,7 @@ while True:
                             manual_message = f" {RED}Grade must be valid number between {WHITE}0 {RED}and {WHITE}10{RED}.{RESET}"
                             continue
 
-                        student.set_grade(choice, float(new_grade))
+                        student.set_grade(choice, new_grade)
                         save(students)
                         break
 
